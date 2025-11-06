@@ -16,6 +16,7 @@ void InstallTileSetAt(const u16 Tiles[][8], u16 Len, u16 Offset);
 void ClearScreen(u8 ScrollPlane);
 void SetBackgroundColour(u16 Col);
 void SysSetSystemFont(void);
+
 void SetPalette(u8 ScrollPlane, u8 PaletteNo, u16 Col0, u16 Col1, u16 Col2, u16 Col3);
 void Sleep(u8 VBLanks);
 
@@ -95,18 +96,6 @@ typedef struct tagSoundEffect
 
 void memcpy16(const void *dst, const void *src, u16 len);
 void BlockCopyu16(u16 * Dest, const u16 * Source, u16 n);
-
-void InstallSoundDriver(void);
-void InstallSounds(const SOUNDEFFECT SoundData[], u8 NumSounds);
-void PlaySound(u8 SoundNumber);
-void StopAllSounds(void);
-
-// NeoTracker Support
-void NeoTracker_InstallDriver(void);
-void NeoTracker_SendGroup(const u8 theGroup[], const int Len);
-void NeoTracker_PlayMusic(const int Number);
-void NeoTracker_PlaySFX(const int Number);
-void NeoTracker_StopAll(void);
 
 // bitmap mode support//Function declarations
 void CreateBitmap(u16 * BitmapAddress, u8 Width, u8 Height);

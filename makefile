@@ -3,6 +3,7 @@ NAME = VGMTEST
 OBJS = \
 	main.rel \
 	library.rel \
+	vgmplayer.rel
 	
 
 $(NAME).ngp: makefile ngpc.lcf $(OBJS)

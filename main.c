@@ -7,12 +7,11 @@
 #include "carthdr.h"
 #include "library.h"
 
-#include "vgmplayer.c"
 #include "bgm1.c"
 #include "bgm2.c"
 #include "explode.c"
 #include "shoot.c"
-
+#include "music/bb_intro.c"
 
 void __interrupt myVBL()
 {
@@ -27,6 +26,7 @@ void main()
    u8 pausephase=0;
    u8 bgmphase=0;
    u8 sfxphase=0;
+   u8 PlayCount;
    u8 prevJOYPAD;
    
    InitNGPC();
@@ -54,18 +54,33 @@ void main()
    PrintString(SCR_1_PLANE, 0, 3, 4, "A - CHANGE BGM");
    PrintString(SCR_1_PLANE, 0, 2, 6, "OPT - PAUSE BGM");
    PrintString(SCR_1_PLANE, 0, 3, 8, "B - PLAY SFX");
+   PrintString(SCR_1_PLANE, 0, 3, 10, "PLAY ...    ");
    
-   PrintString(SCR_1_PLANE, 0, 7, 13, "SFX: ");
-   PrintString(SCR_1_PLANE, 0, 7, 11, "BGM: ");
+   PrintString(SCR_1_PLANE, 0, 7, 14, "SFX: ");
+   PrintString(SCR_1_PLANE, 0, 7, 12, "BGM: ");
    
-   
+   PlayCount=0;
+
    while(1){
 	  
 	  
-	  PrintDecimal(SCR_1_PLANE, 0, 13, 11, bgmphase, 2);
+	  PrintDecimal(SCR_1_PLANE, 0, 13, 12, bgmphase, 2);
 	  
 	  
-	  PrintDecimal(SCR_1_PLANE, 0, 13, 13, !sfxphase, 2);
+	  PrintDecimal(SCR_1_PLANE, 0, 13, 14, !sfxphase, 2);
+
+	  switch(PlayCount)
+	  {
+		case 0:
+			PrintString(SCR_1_PLANE, 0, 3, 10, "PLAY ONCE   ");
+			break;
+		case 1:
+			PrintString(SCR_1_PLANE, 0, 3, 10, "PLAY 2 TIMES");
+			break;
+		case 2:
+			PrintString(SCR_1_PLANE, 0, 3, 10, "PLAY ON LOOP");
+			break;
+	  }
 	  
 	   
 	   if (JOYPAD & J_OPTION  && !(prevJOYPAD & J_OPTION)){
@@ -80,31 +95,81 @@ void main()
 	   if (JOYPAD & J_B && !(prevJOYPAD & J_B)){
 		   
 		   sfxphase=!sfxphase;
-		   if (sfxphase)VGM_PlaySFX((u8*)explode,1);
+		   if (sfxphase)VGM_PlaySFX((u8*)explode,0);
 		   else VGM_PlaySFX((u8*)shoot,1);
 		   
 
 	   }
-	   
+
+	   	if (JOYPAD & J_LEFT && !(prevJOYPAD & J_LEFT)){
+		   
+			if(PlayCount==0)
+			{
+				PlayCount=2;
+			}
+			else
+			{
+				PlayCount--;
+			}
+
+	   }
+
+
+	   	if (JOYPAD & J_RIGHT && !(prevJOYPAD & J_RIGHT)){
+		   
+			if(PlayCount==2)
+			{
+				PlayCount=0;
+			}
+			else
+			{
+				PlayCount++;
+			}
+
+	   }
+
 	   if (JOYPAD & J_A && !(prevJOYPAD & J_A)){
 		   //stop the z80
-   //SOUNDCPU_CTRL = 0xAAAA;
-   //VGM_InstallSoundDriver();
-   //LoadWav((u8*)sndsample);
-		   // restart z80
-    //SOUNDCPU_CTRL = 0x5555;
+			//SOUNDCPU_CTRL = 0xAAAA;
+			//VGM_InstallSoundDriver();
+			//LoadWav((u8*)sndsample);
+					// restart z80
+				//SOUNDCPU_CTRL = 0x5555;
 		   if(bgmphase<1){
 			    bgmphase++;
 		   }else{
 			   bgmphase=0;
 		   }
 		   
-		   switch(bgmphase){
+		   switch(bgmphase)
+		   {
 				case 0:
-					VGM_PlayBGM_Loop((u8*)bgm1, bgm1_loop_point);
+					switch(PlayCount)
+					{
+						case 0:
+							VGM_PlayBGM_Once((u8*)bb_intro);
+							break;
+						case 1:
+							VGM_PlayBGM_X_Times((u8*)bb_intro,(u32)99,2);
+							break;
+						case 2:
+							VGM_PlayBGM_Loop((u8*)bb_intro,(u32)99);
+							break;
+					}
 					break;
 				case 1:
-					VGM_PlayBGM_Loop((u8*)bgm2, bgm2_loop_point);
+					switch(PlayCount)
+					{
+						case 0:
+							VGM_PlayBGM_Once((u8*)bgm2);
+							break;
+						case 1:
+							VGM_PlayBGM_X_Times((u8*)bgm2,(u32)99,2);
+							break;
+						case 2:
+							VGM_PlayBGM_Loop((u8*)bgm2,(u32)99);
+							break;
+					}
 					break;
 				default:
 					break;

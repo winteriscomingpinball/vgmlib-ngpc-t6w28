@@ -1,0 +1,219 @@
+(C)Copyright TOSHIBA CORPORATION 1993-2009  All rights reserved
+
+Thu Nov 06 08:35:06 2025
+
+Toshiba Unified Linker (32) V2.0p     [Page     1]     VGMTEST.map
+Runtime option : D:\Development\NGPC\T900\BIN\TULINK.EXE -la -o VGMTEST.abs ngpc.lcf system.lib C900ML.LIB main.rel library.rel vgmplayer.rel 
+
+  Command file : ngpc.lcf
+    memory
+    {
+    	io(RW)	: org=0x000000, len=0x000100
+    	ram(RW)	: org=0x004000, len=0x002C00
+    	rom(RX)	: org=0x200000, len=0x200000
+    }
+    
+    sections
+    {
+    	far_area	org=0x004000								: {*(f_area)}
+    	far_startup	org=0x200000								: {*(f_header)}
+    	far_const	org=org(far_startup)+sizeof(far_startup)		: {*(f_const)}
+    	far_code	org=org(far_const)+sizeof(far_const)	: {*(f_code)}
+    	far_data	org=org(far_code)+sizeof(far_code)
+    				addr=org(far_area)+sizeof(far_area)			: {*(f_data)}
+    	__DataRAM = addr(far_data);
+    }
+
+  Input files (modules)
+    main.rel (main_c)
+    library.rel (library_c)
+    vgmplayer.rel (vgmplayer_c)
+
+  Link map
+    Memory     Out-sec    Attri   Base       Length     In-sec(In-file)        Information
+    ---------- ---------- ------- ---------- ---------- ---------------------- ---------------
+    io                                     0        100                        *** Gap ***
+    ram        far_area   DATA          4000          8 f_area  (library.rel)  NORMAL
+    ram        far_area   DATA          4008          A f_area  (vgmplayer.rel)
+                                                                               NORMAL
+    ram                                 4012       2BEE                        *** Gap ***
+    rom        far_const  ROMDATA     200000       FB95 f_const (main.rel)     NORMAL
+    rom        far_const  ROMDATA     20FB95          1                        *** Gap ***
+    rom        far_const  ROMDATA     20FB96        AF6 f_const (library.rel)  NORMAL
+    rom        far_const  ROMDATA     21068C        5FB f_const (vgmplayer.rel)
+                                                                               NORMAL
+    rom        far_code   CODE        210C87        2E2 f_code  (main.rel)     NORMAL
+    rom        far_code   CODE        210F69        B35 f_code  (library.rel)  NORMAL
+    rom        far_code   CODE        211A9E        488 f_code  (vgmplayer.rel)
+                                                                               NORMAL
+    rom        far_data   DATA        211F26         2C f_data  (vgmplayer.rel)
+                                                                               NORMAL
+    rom                               211F52     1EE0AE                        *** Gap ***
+
+  Symbol table for VGMTEST.abs
+      Symbol       Address  In-sec   Cross-reference
+      ------------ -------- -------- --------------------------------------
+    Input module : main_c
+      _CartID        200020 f_const  
+      _CartTitle     200024 f_const  
+      _Licensed      200000 f_const  
+      _Reserved      200030 f_const  
+      _System        200022 f_const  
+      _bb_intro      20E316 f_const  
+      _bgm1          200040 f_const  
+      _bgm2          205078 f_const  
+      _explode       20E11A f_const  
+      _main          210CB1 f_code   
+      _myVBL         210C87 f_code   
+      _ptr           20001C f_const  
+      _shoot         20E200 f_const  
+    Input module : library_c
+      _BitmapMask    21062C f_const  
+      _BitmapNewMask
+                     21063C f_const  
+      _BlockCopy     2115AF f_code   vgmplayer_c 
+      _BlockCopyu16
+                     2115CF f_code   
+      _ClearScreen   21104C f_code   main_c   
+      _CopyBitmap    211855 f_code   
+      _Cos           21168B f_code   
+      _CpuSpeed      211706 f_code   
+      _CreateBitmap
+                     21172A f_code   
+      _DayNames      2105E6 f_const  
+      _DrawBitmap    2118C2 f_code   
+      _DrawLine      21192F f_code   
+      _DrawLineHorizontal
+                     211A63 f_code   
+      _DrawLineVertical
+                     211A28 f_code   
+      _DummyFunction
+                     210F69 f_code   
+      _GetRandom     211620 f_code   
+      _GetTile       211117 f_code   
+      _GetTime       21169E f_code   
+      _InitNGPC      210FA4 f_code   main_c   
+      _InitialiseQRandom
+                     21165D f_code   
+      _InstallTileSet
+                     211234 f_code   
+      _InstallTileSetAt
+                     211258 f_code   
+      _Multiply32bit
+                     211604 f_code   
+      _OffsetValues
+                     21067C f_const  
+      _PrintDecimal
+                     211183 f_code   main_c   
+      _PrintHex      2111D6 f_code   
+      _PrintString   211297 f_code   main_c   
+      _PutBitmapTile
+                     211825 f_code   
+      _PutTile       2110DA f_code   
+      _QRandom       211664 f_code   
+      _QuickRandomNumbers
+                     2100E6 f_const  
+      _QuickSetPixel
+                     2117D5 f_code   
+      _RAND_RandomData
+                       4004 f_area   
+      _RandomNumberCounter
+                       4002 f_area   
+      _ResumeOff     211723 f_code   
+      _SFXDriver_Z80
+                     20FB96 f_const  
+      _SeedRandom    2115EF f_code   
+      _SetAlarm      2116E0 f_code   
+      _SetBackgroundColour
+                     21128A f_code   main_c   
+      _SetPalette    211075 f_code   
+      _SetPixel      211772 f_code   
+      _SetPlanePosition
+                     211580 f_code   
+      _SetSprite     2112FC f_code   
+      _SetSpriteFlip
+                     21139A f_code   
+      _SetSpriteFlipChain
+                     2113BF f_code   
+      _SetSpriteHFlipBlock
+                     211495 f_code   
+      _SetSpritePosition
+                     21137B f_code   
+      _SetSpriteTile
+                     21134D f_code   
+      _SetWake       2116BA f_code   
+      _Sin           21167B f_code   
+      _SineTable256
+                     2104E6 f_const  
+      _Sleep         21116B f_code   
+      _SysSetSystemFont
+                     211033 f_code   main_c   
+      _SysShutdown   21101D f_code   main_c   
+      _VBCounter       4000 f_area   
+      _VBInterrupt   210F6A f_code   
+      _memcpy16      2115A3 f_code   
+    Input module : vgmplayer_c
+      _SOUND_OFF     210C5E f_const  
+      _VGMInstalled
+                       4008 f_area   
+      _VGM_InstallSoundDriver
+                     211E5E f_code   main_c   
+      _VGM_IsInstalled
+                     211F1A f_code   library_c 
+      _VGM_IsPlaying
+                     211F20 f_code   
+      _VGM_PlayBGM   211D82 f_code   
+      _VGM_PlayBGM_Loop
+                     211E28 f_code   main_c   
+      _VGM_PlayBGM_Once
+                     211DE5 f_code   main_c   
+      _VGM_PlayBGM_X_Times
+                     211E05 f_code   main_c   
+      _VGM_PlaySFX   211D24 f_code   main_c   
+      _VGM_RestoreSoundDriver
+                     211ED4 f_code   
+      _VGM_ResumeBGM
+                     211E57 f_code   main_c   
+      _VGM_SendData
+                     211AAC f_code   library_c main_c   
+      _VGM_StopBGM   211E3A f_code   main_c   
+      _bgm_header_offset
+                       402E f_data   
+      _bgm_limited_play
+                       4034 f_data   
+      _bgm_loop_offset
+                       4016 f_data   
+      _bgm_play_count
+                       4032 f_data   
+      _bgm_play_counter
+                       4036 f_data   
+      _controls        4012 f_data   
+      _currentSFX      400E f_area   
+      _currentSong     400A f_area   
+      _driver_restored
+                       403C f_data   
+      _driver_start_pos
+                       4038 f_data   
+      _driver_transfer_count
+                       403A f_data   
+      _play_bgm        402C f_data   
+      _play_sfx        402A f_data   
+      _sfx_header_offset
+                       4030 f_data   
+      _vgm_bgm_pause_timer
+                       4022 f_data   
+      _vgm_readpos_end
+                       401E f_data   
+      _vgm_readpos_end_sfx
+                       4026 f_data   
+      _vgm_readpos_start
+                       401A f_data   
+      _vgm_readpos_start_sfx
+                       4024 f_data   
+      _vgm_sfx_pause_timer
+                       4028 f_data   
+      _vgmdriver     21068C f_const  
+      _waitTime      211A9E f_code   
+      _zeros         210C76 f_const  
+
+Linker end,No error
